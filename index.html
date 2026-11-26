@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<title>شلّتي · شات مشفّر</title>
+<style>
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #0b0a14; }
+.lc-root { position: relative; min-height: 100vh; color: #f3f1ff; background: #0b0a14; overflow: hidden; font-size: 15px; line-height: 1.55; }
+.lc-aurora i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+.lc-aurora i:nth-child(1) { width: 520px; height: 520px; background: #6a3dff; top: -160px; inset-inline-start: -120px; }
+.lc-aurora i:nth-child(2) { width: 460px; height: 460px; background: #00d4c0; bottom: -180px; inset-inline-end: -100px; opacity: .4; }
+.lc-aurora i:nth-child(3) { width: 340px; height: 340px; background: #ff4f9a; top: 40%; inset-inline-start: 45%; opacity: .25; }
+.lc-shell { position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 16px; max-width: 1100px; margin: 0 auto; padding: 16px; height: 100vh; min-height: 640px; box-sizing: border-box; }
+.lc-side, .lc-main { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 20px 60px rgba(0,0,0,.35); min-height: 0; }
+.lc-side { padding: 18px; overflow-y: auto; }
+.lc-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.lc-brand b { font-size: 22px; display: block; line-height: 1.1; }
+.lc-brand small, .lc-key small { color: #a9a4c9; }
+.lc-logo { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #7c5cff, #19d3c5); box-shadow: 0 6px 24px rgba(124,92,255,.55); }
+.lc-key { display: grid; gap: 4px; padding: 12px 14px; border-radius: 16px; background: rgba(25,211,197,.1); border: 1px solid rgba(25,211,197,.35); margin-bottom: 18px; }
+.lc-key span { font-size: 12px; color: #7ff0e4; }
+.lc-key code { font-size: 15px; letter-spacing: .06em; color: #fff; font-family: ui-monospace, Menlo, monospace; }
+.lc-side h3 { font-size: 13px; color: #a9a4c9; margin: 4px 0 10px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.lc-side h3 em { font-style: normal; background: rgba(255,255,255,.12); border-radius: 99px; padding: 0 8px; }
+.lc-members { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 6px; }
+.lc-members li { border-radius: 14px; padding: 6px; border: 1px solid transparent; }
+.lc-members li.is-me { background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.5); }
+.lc-members li.is-gone { opacity: .5; }
+.lc-who { display: flex; gap: 10px; align-items: center; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; width: 100%; min-height: 44px; text-align: start; padding: 0; }
+.lc-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #120f24; flex: none; }
+.lc-av.s { width: 32px; height: 32px; font-size: 13px; align-self: flex-end; }
+.lc-nm u { text-decoration: none; font-size: 11px; margin-inline-start: 8px; padding: 1px 8px; border-radius: 99px; background: linear-gradient(90deg, #7c5cff, #19d3c5); color: #fff; }
+.lc-nm u.m { background: #ffb547; color: #2a1c00; } .lc-nm u.r { background: #ed313e; }
+.lc-act { display: flex; gap: 6px; padding: 4px 0 4px 0; flex-wrap: wrap; }
+.lc-act button, .lc-btn { font: inherit; font-size: 12.5px; color: #f3f1ff; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); border-radius: 10px; padding: 8px 12px; cursor: pointer; min-height: 36px; }
+.lc-act button:hover, .lc-btn:hover { background: rgba(255,255,255,.17); }
+.lc-act button.d { color: #ff8b93; border-color: rgba(237,49,62,.5); }
+.lc-admin { display: grid; gap: 8px; }
+.lc-btn { text-align: start; font-size: 13.5px; }
+.lc-note { color: #a9a4c9; font-size: 13px; }
+.lc-main { display: grid; grid-template-rows: auto auto 1fr auto; overflow: hidden; }
+.lc-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.lc-title { flex: 1; min-width: 0; } .lc-title b { font-size: 18px; display: block; }
+.lc-title small { color: #a9a4c9; font-size: 12.5px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ee08f; margin-inline-end: 6px; box-shadow: 0 0 10px #3ee08f; }
+.lc-chip { font: inherit; font-size: 12.5px; color: #cfc9ff; background: rgba(124,92,255,.16); border: 1px solid rgba(124,92,255,.5); border-radius: 99px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.lc-chip.on { background: #7c5cff; color: #fff; }
+.lc-burger { display: none; font-size: 20px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 12px; width: 44px; height: 44px; cursor: pointer; }
+.lc-banner { margin: 12px 18px 0; padding: 9px 14px; font-size: 12.5px; color: #bff7f0; background: rgba(25,211,197,.09); border: 1px dashed rgba(25,211,197,.4); border-radius: 12px; display: flex; gap: 8px; }
+.lc-feed { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.lc-row { display: flex; gap: 8px; max-width: 82%; align-self: flex-start; }
+.lc-row.mine { align-self: flex-end; flex-direction: row-reverse; }
+.lc-bub { padding: 9px 14px 6px; border-radius: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-end-start-radius: 6px; min-width: 120px; }
+.lc-row.mine .lc-bub { background: linear-gradient(135deg, #7c5cff, #5a3de6); border-color: transparent; border-end-start-radius: 18px; border-end-end-radius: 6px; box-shadow: 0 8px 24px rgba(106,61,255,.4); }
+.lc-bub b { font-size: 12.5px; display: block; } .lc-bub p { margin: 2px 0 4px; word-break: break-word; }
+.lc-lock { color: #ffb0b6; font-size: 13px; }
+.lc-raw { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #7ff0e4; word-break: break-all; }
+.lc-bub footer { display: flex; gap: 10px; font-size: 11px; color: rgba(255,255,255,.55); align-items: center; }
+.lc-bub footer button { background: none; border: 0; color: #ff9aa1; font: inherit; font-size: 11px; cursor: pointer; padding: 6px 0; }
+.lc-sys { align-self: center; font-size: 12px; color: #d9d4ff; background: rgba(255,255,255,.07); border-radius: 99px; padding: 6px 14px; text-align: center; max-width: 90%; }
+.lc-compose { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.1); }
+.lc-compose input { flex: 1; min-width: 0; font: inherit; color: #fff; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: 0 18px; height: 48px; outline: none; }
+.lc-compose input:focus { border-color: #19d3c5; box-shadow: 0 0 0 3px rgba(25,211,197,.25); }
+.lc-compose button { width: 48px; height: 48px; border-radius: 50%; border: 0; font-size: 22px; color: #fff; cursor: pointer; background: linear-gradient(135deg, #7c5cff, #19d3c5); box-shadow: 0 6px 20px rgba(124,92,255,.5); }
+.lc-compose button:disabled, .lc-compose input:disabled { opacity: .45; cursor: not-allowed; }
+.lc-topav { align-self: center !important; }
+@media (max-width: 760px) {
+  .lc-root { height: 100dvh; min-height: 0; }
+  .lc-shell { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 0; gap: 0; height: 100dvh; min-height: 0; }
+  .lc-main, .lc-side { border-radius: 0; border-width: 0; box-shadow: none; grid-row: 1; grid-column: 1; }
+  .lc-side { display: none; padding-top: 28px; }
+  .lc-side.is-open { display: block; background: rgba(14,12,28,.96); }
+  .lc-row { max-width: 90%; }
+  .lc-chip { padding: 8px 10px; font-size: 11.5px; }
+  .lc-top { padding-top: 22px; }
+  .lc-tabs { display: grid; grid-template-columns: 1fr 1fr; grid-row: 2; background: rgba(14,12,28,.95); border-top: 1px solid rgba(255,255,255,.12); padding: 6px 12px calc(8px + env(safe-area-inset-bottom)); position: relative; z-index: 6; }
+  .lc-tabs button { background: none; border: 0; color: #a9a4c9; font: inherit; font-size: 12px; min-height: 48px; display: grid; justify-items: center; cursor: pointer; border-radius: 14px; }
+  .lc-tabs button span { font-size: 18px; }
+  .lc-tabs button.on { color: #fff; background: rgba(124,92,255,.22); }
+}
+
+.lc-boot { position: absolute; inset: 0; display: grid; place-items: center; color: #a9a4c9; }
+.lc-root { --lc-h: 262; --lc-a: hsl(var(--lc-h) 100% 68%); }
+.lc-logo, .lc-row.mine .lc-bub, .lc-compose .send { background: linear-gradient(135deg, var(--lc-a), #19d3c5); }
+.lc-row.mine .lc-bub { background: linear-gradient(135deg, var(--lc-a), hsl(calc(var(--lc-h) + 20) 80% 52%)); }
+.lc-ic { background: none; border: 0; font-size: 20px; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; color: #fff; }
+.lc-ic:hover { background: rgba(255,255,255,.1); } .lc-ic:disabled { opacity: .4; }
+.lc-brand .lc-ic { margin-inline-start: auto; }
+.lc-sec.hide { display: none; }
+.lc-rooms { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.lc-rooms button { display: flex; gap: 10px; align-items: center; width: 100%; background: none; border: 1px solid transparent; color: inherit; font: inherit; border-radius: 14px; padding: 8px; min-height: 52px; cursor: pointer; text-align: start; }
+.lc-rooms button.on { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); }
+.lc-rooms .ri { width: 40px; height: 40px; border-radius: 14px; background: rgba(255,255,255,.1); display: grid; place-items: center; font-size: 20px; flex: none; }
+.lc-rooms .rn { flex: 1; min-width: 0; display: grid; } .lc-rooms small { color: #a9a4c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-rooms em, .lc-tabs em { font-style: normal; background: #ff4f6d; color: #fff; border-radius: 99px; min-width: 20px; text-align: center; font-size: 11px; padding: 1px 6px; }
+.lc-newroom { display: flex; gap: 6px; margin-bottom: 14px; }
+.lc-newroom input { flex: 1; min-width: 0; font: inherit; color: #fff; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 0 12px; height: 40px; }
+.lc-newroom button { width: 40px; border-radius: 12px; border: 0; background: var(--lc-a); color: #fff; font-size: 20px; cursor: pointer; }
+.lc-search { display: flex; gap: 10px; align-items: center; padding: 8px 18px; } .lc-search input { flex: 1; font: inherit; color: #fff; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: 0 16px; height: 40px; } .lc-search span { color: #a9a4c9; font-size: 12px; }
+.lc-typ i { animation: lcb 1s infinite; font-style: normal; } .lc-typ i:nth-child(2) { animation-delay: .2s; } .lc-typ i:nth-child(3) { animation-delay: .4s; }
+@keyframes lcb { 50% { opacity: .2; } }
+.lc-dots { display: flex; gap: 5px; min-width: 0 !important; padding: 12px 16px !important; } .lc-dots i { width: 7px; height: 7px; border-radius: 50%; background: #cfc9ff; animation: lcb 1s infinite; } .lc-dots i:nth-child(2) { animation-delay: .2s; } .lc-dots i:nth-child(3) { animation-delay: .4s; }
+.lc-quote { border-inline-start: 3px solid #19d3c5; background: rgba(0,0,0,.22); border-radius: 8px; padding: 4px 8px; font-size: 12px; margin: 4px 0; color: #e6e2ff; } .lc-quote b { display: block; color: #7ff0e4 !important; }
+.lc-img { max-width: 100%; width: 240px; border-radius: 12px; display: block; margin: 4px 0; }
+.lc-aud { width: 220px; max-width: 100%; height: 36px; margin: 4px 0; }
+.lc-rx { display: flex; gap: 4px; flex-wrap: wrap; margin: 2px 0 4px; } .lc-rx button { font: inherit; font-size: 12px; color: #fff; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 1px 8px; cursor: pointer; } .lc-rx button.on { border-color: #19d3c5; background: rgba(25,211,197,.25); }
+.lc-bub footer { flex-wrap: wrap; } .lc-bub footer button { min-height: 28px; padding: 4px 2px; color: rgba(255,255,255,.7); } .lc-bub footer button.d { color: #ff9aa1; }
+.lc-tick { color: rgba(255,255,255,.6); } .lc-tick.r { color: #7ff0e4; }
+.lc-bub { position: relative; } .lc-pick { position: absolute; bottom: 100%; inset-inline-start: 0; display: flex; gap: 2px; background: #1d1a33; border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 4px 6px; z-index: 4; box-shadow: 0 8px 24px rgba(0,0,0,.5); } .lc-pick button { background: none; border: 0; font-size: 22px; cursor: pointer; width: 38px; height: 38px; }
+.lc-replybar { margin: 0 14px; padding: 8px 12px; background: rgba(25,211,197,.1); border-inline-start: 3px solid #19d3c5; border-radius: 10px; display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; } .lc-replybar button { background: none; border: 0; color: #fff; cursor: pointer; }
+.lc-emoji { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; margin: 8px 14px 0; padding: 8px; background: rgba(0,0,0,.35); border-radius: 16px; } .lc-emoji button { background: none; border: 0; font-size: 22px; height: 38px; cursor: pointer; }
+.lc-compose { align-items: center; } .lc-compose .lc-in { flex: 1; min-width: 0; font: inherit; color: #fff; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: 0 18px; height: 48px; outline: none; }
+.lc-compose .send { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; font-size: 20px; color: #fff; cursor: pointer; }
+.lc-rec { color: #ff8b93; gap: 10px; } .lc-rec .send { margin-inline-start: auto; } .rd { width: 10px; height: 10px; border-radius: 50%; background: #ff3b4e; animation: lcb 1s infinite; }
+.lc-toast { position: fixed; top: 16px; inset-inline: 16px; margin: 0 auto; max-width: 420px; background: #1d1a33; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 12px 16px; z-index: 30; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+.lc-modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 40; padding: 16px; }
+.lc-sheet { background: #17142b; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; padding: 20px; width: 100%; max-width: 380px; display: grid; gap: 4px; } .lc-sheet h2 { margin: 0 0 8px; font-size: 20px; }
+.lc-sw { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid rgba(255,255,255,.08); } .lc-sw.col { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; padding: 10px 0; } .lc-sw input[type=checkbox] { width: 22px; height: 22px; accent-color: #19d3c5; }
+.lc-tabs { display: none; }
+@media (max-width: 760px) {
+  .lc-tabs { grid-template-columns: repeat(3, 1fr); } .lc-tabs { display: grid; }
+  .lc-tabs button { position: relative; } .lc-tabs em { position: absolute; top: 2px; inset-inline-end: 22%; }
+  .lc-emoji { grid-template-columns: repeat(7, 1fr); }
+}
+
+</style>
+<style>
+html,body{margin:0;background:#0b0a14;color:#f3f1ff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.lc-center{min-height:100dvh;display:grid;place-items:center;padding:20px;position:relative}
+.lc-card{position:relative;z-index:2;max-width:380px;width:100%;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:32px 24px;backdrop-filter:blur(24px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lc-card h1{margin:14px 0 6px;font-size:28px}.lc-card p{color:#a9a4c9;margin:6px 0 18px}
+.lc-card .lc-btn{width:100%;text-align:center;background:linear-gradient(135deg,#7c5cff,#19d3c5);border:0;font-size:16px;min-height:48px;font-weight:600}
+.lc-card .lc-logo{margin:0 auto;width:60px;height:60px;border-radius:20px}
+.lc-pend{display:grid;gap:6px;margin:0 0 14px}.lc-pend .row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,193,7,.1);border:1px solid rgba(255,193,7,.35);border-radius:12px;padding:8px 10px;font-size:13px}
+.lc-fp{font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, query, orderBy, limit, addDoc, serverTimestamp, arrayUnion, arrayRemove, FieldPath } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// بيانات مشروع Firebase (shelty-3ef33). دي بيانات عامة ومش سرية.
+// إيميل المشرف مش مكتوب هنا. هو مكتوب بس في قواعد Firebase (firestore.rules).
+const firebaseConfig = {
+  apiKey: "AIzaSyAjcEL0hd3iwgpFcfvuUuCxc0bew8HEi9I",
+  authDomain: "shelty-3ef33.firebaseapp.com",
+  projectId: "shelty-3ef33",
+  storageBucket: "shelty-3ef33.firebasestorage.app",
+  messagingSenderId: "412416175781",
+  appId: "1:412416175781:web:6efa129e0093103e71a74c",
+};
+const ROOM_NAME = "شلّتي";
+
+
+const root = document.getElementById("app");
+if (firebaseConfig.apiKey === "PASTE_HERE") {
+  root.innerHTML = '<div class="lc-center"><div class="lc-card"><h1>لسه ناقص الإعداد</h1><p>افتح ملف config.js وحط بيانات Firebase (الخطوة 3 في الدليل).</p></div></div>';
+  throw new Error("config missing");
+}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ROOM = doc(db, "rooms", "main");
+
+// ---------- crypto ----------
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = (buf) => { let s = ""; new Uint8Array(buf).forEach((c) => (s += String.fromCharCode(c))); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const ECDH = { name: "ECDH", namedCurve: "P-256" };
+const AES = (len = 256) => ({ name: "AES-GCM", length: len });
+
+async function loadIdentity(uid) {
+  const raw = localStorage.getItem("shillati-key-" + uid);
+  if (raw) {
+    const { priv, pub } = JSON.parse(raw);
+    return { priv: await crypto.subtle.importKey("jwk", priv, ECDH, true, ["deriveKey"]), privJwk: priv, pubJwk: pub };
+  }
+  const kp = await crypto.subtle.generateKey(ECDH, true, ["deriveKey"]);
+  const priv = await crypto.subtle.exportKey("jwk", kp.privateKey);
+  const pub = await crypto.subtle.exportKey("jwk", kp.publicKey);
+  localStorage.setItem("shillati-key-" + uid, JSON.stringify({ priv, pub }));
+  return { priv: kp.privateKey, privJwk: priv, pubJwk: pub };
+}
+async function sharedKey(priv, pubJwk) {
+  const pub = await crypto.subtle.importKey("jwk", pubJwk, ECDH, true, []);
+  return crypto.subtle.deriveKey({ name: "ECDH", public: pub }, priv, AES(), false, ["encrypt", "decrypt"]);
+}
+async function wrapKey(roomKey, priv, theirPubJwk, fromUid) {
+  const k = await sharedKey(priv, theirPubJwk);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const raw = await crypto.subtle.exportKey("raw", roomKey);
+  return { iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, raw)), from: fromUid };
+}
+async function unwrapKey(w, priv, fromPubJwk) {
+  const k = await sharedKey(priv, fromPubJwk);
+  const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(w.iv) }, k, unb64(w.ct));
+  return crypto.subtle.importKey("raw", raw, AES(), true, ["encrypt", "decrypt"]);
+}
+const newRoomKey = () => crypto.subtle.generateKey(AES(), true, ["encrypt", "decrypt"]);
+async function seal(key, payload) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify(payload)));
+  return { iv: b64(iv), ct: b64(ct) };
+}
+async function open(key, m) {
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(m.iv) }, key, unb64(m.ct))));
+}
+async function fingerprint(key) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-2
